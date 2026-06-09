@@ -4,6 +4,7 @@ import {
   TextField,
   NumberField,
   BooleanField,
+  FunctionField,
   SearchInput,
   SelectInput,
   EditButton,
@@ -27,8 +28,10 @@ const filters = [
 export const EmployeeList = () => (
   <List filters={filters} perPage={5}>
     <Datagrid rowClick="show">
-      <TextField source="firstname" label="Prénom" />
-      <TextField source="lastname" label="Nom" />
+      <FunctionField
+                      label="Prénom / Nom"
+                      render={(record: any) => `${record.firstname} ${record.lastname}`}
+                  />
       <TextField source="email" label="Email" />
       <TextField source="department" label="Département" />
       <NumberField
