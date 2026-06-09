@@ -5,6 +5,10 @@ import { EmployeeCreate } from "./employees/EmployeeCreate";
 import { EmployeeEdit } from "./employees/EmployeeEdit";
 import { EmployeeShow } from "./employees/EmployeeShow";
 
+import { InternList } from "./interns/InternList";
+import { InternCreate } from "./interns/InternCreate";
+import { InternEdit } from "./interns/InternEdit";
+
 const dataProvider = jsonServerProvider("http://localhost:3002");
 
 export default function App() {
@@ -17,6 +21,14 @@ export default function App() {
         edit={EmployeeEdit}
         show={EmployeeShow}
       />
+
+      <Resource
+            name="interns"
+              list={InternList}
+              create={InternCreate}
+              edit={InternEdit}
+            options={{ label: "Stagiaires" }}
+          />
     </Admin>
   );
 }
